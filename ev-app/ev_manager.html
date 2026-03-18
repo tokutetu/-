@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>努力値管理ツール</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<style>
+  body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
+  input[type="number"] { width: 50px; }
+  .stat { margin-bottom: 15px; }
+  button { margin-left: 5px; padding: 8px 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h2>育成中のポケモン: <input type="text" id="pokemonName" value="ピカチュウ"></h2>
+
+<div>
+  <label>増加値: <input type="number" id="increment" value="1" min="1"></label>
+</div>
+
+<div id="evContainer">
+  <div class="stat"><button onclick="increaseEV('H')">H</button> <span id="Hval">0</span></div>
+  <div class="stat"><button onclick="increaseEV('A')">A</button> <span id="Aval">0</span></div>
+  <div class="stat"><button onclick="increaseEV('B')">B</button> <span id="Bval">0</span></div>
+  <div class="stat"><button onclick="increaseEV('C')">C</button> <span id="Cval">0</span></div>
+  <div class="stat"><button onclick="increaseEV('D')">D</button> <span id="Dval">0</span></div>
+  <div class="stat"><button onclick="increaseEV('S')">S</button> <span id="Sval">0</span></div>
+</div>
+
+<h3>合計: <span id="totalEV">0</span></h3>
+
+<div>
+  <button onclick="goToSite()">ポケモン徹底攻略へ</button>
+  <button onclick="resetEV()">リセット</button>
+</div>
+
+<script>
+  const ev = {H:0, A:0, B:0, C:0, D:0, S:0};
+
+  function increaseEV(stat) {
+    const increment = parseInt(document.getElementById('increment').value);
+    ev[stat] += increment;
+    document.getElementById(stat + 'val').innerText = ev[stat];
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const total = ev.H + ev.A + ev.B + ev.C + ev.D + ev.S;
+    document.getElementById('totalEV').innerText = total;
+  }
+
+  function resetEV() {
+    for (let stat in ev) {
+      ev[stat] = 0;
+      document.getElementById(stat + 'val').innerText = 0;
+    }
+    updateTotal();
+  }
+
+  function goToSite() {
+    window.open('https://yakkun.com/oras/', '_blank');
+  }
+</script>
+
+</body>
+</html>
